@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Resultado da Triagem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Resultado da Triagem Educativa</h2>
+<div id="resultado"></div>
+
+<div class="alert">
+Este resultado é apenas uma estimativa educativa e não constitui diagnóstico médico.
+</div>
+</div>
+
+<script>
+const r = Number(localStorage.getItem("resultadoQuiz"));
+let texto = "";
+
+if (r <= 10) {
+  texto = "Nível baixo de sinais observados. Continue acompanhando o desenvolvimento da criança de forma natural.";
+} else if (r <= 20) {
+  texto = "Nível moderado de sinais observados. Atenção e pequenas adaptações no dia a dia podem ajudar bastante.";
+} else {
+  texto = "Nível elevado de sinais observados. Considerar orientação profissional pode ser um passo importante.";
+}
+
+document.getElementById("resultado").innerText = texto;
+</script>
+</body>
+</html>

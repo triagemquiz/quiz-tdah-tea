@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Resultado Protegido</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>🔒 Relatório Educativo Gerado</h2>
+
+<p>
+O relatório da triagem está pronto.<br>
+Para acessar a interpretação educativa completa e orientações iniciais, realize o pagamento via Pix.
+</p>
+
+<ul>
+<li>✔ Análise do nível de atenção observado</li>
+<li>✔ Orientações práticas para os pais</li>
+<li>✔ Entendimento dos níveis: leve, moderado e elevado</li>
+</ul>
+
+<div class="alert">
+<strong>Chave Pix:</strong><br>
+6ba7cdbb-3471-42d3-8cd7-9862027b6503
+</div>
+
+<form onsubmit="return validarTermos()">
+  <label style="display:block;margin:15px 0;">
+    <input type="checkbox" id="aceite" />
+    Li e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e estou ciente de que este conteúdo é educativo,
+    não médico, não diagnóstico e não substitui consulta profissional.
+  </label>
+
+  <button class="btn" type="submit">Já paguei, liberar relatório</button>
+</form>
+
+<p class="footer">
+Conteúdo educativo • Não médico • Acesso digital
+</p>
+</div>
+
+<script>
+function validarTermos(){
+  const ok = document.getElementById('aceite').checked;
+  if(!ok){
+    alert('Para prosseguir, é necessário aceitar os Termos de Uso.');
+    return false;
+  }
+  window.location.href = 'obrigado.html';
+  return false;
+}
+</script>
+</body>
+</html>
